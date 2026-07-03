@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamerbeheer · Opknapregistratie</title>
+<style>
+:root {
+  --bg: #eef3f7;
+  --surface: #ffffff;
+  --surface-2: #f6f9fb;
+  --border: #e3eaf0;
+  --ink: #16232e;
+  --muted: #6b7d8c;
+  --faint: #9fb1bf;
+  --primary: #0e7490;
+  --primary-dark: #0c5e74;
+  --primary-soft: #e0f2f6;
+  --navy: #133b52;
+  --green: #16855c;
+  --green-soft: #e2f5ee;
+  --amber: #b45309;
+  --amber-soft: #fbf0d91a;
+  --red: #c0392b;
+  --red-soft: #fdecea;
+  --shadow-sm: 0 1px 2px rgba(19,59,82,.06), 0 2px 8px rgba(19,59,82,.05);
+  --shadow-md: 0 4px 14px rgba(19,59,82,.10);
+  --shadow-lg: 0 18px 50px rgba(19,59,82,.22);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------- Header ---------------- */
+.app-header {
+  background:
+    radial-gradient(1200px 200px at 15% -40%, rgba(255,255,255,.18), transparent),
+    linear-gradient(120deg, #0e7490 0%, #0c5e74 55%, #133b52 100%);
+  color: #fff;
+  padding: 26px 0 30px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+.app-header::after {
+  content: '';
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 26px;
+  background: var(--bg);
+  -webkit-mask: radial-gradient(14px at 14px 26px, transparent 13px, #000 14px) repeat-x;
+  mask: radial-gradient(14px at 14px 26px, transparent 13px, #000 14px) repeat-x;
+  -webkit-mask-size: 28px 26px; mask-size: 28px 26px;
+  opacity: .0;
+}
+.header-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.brand-mark {
+  width: 52px; height: 52px; border-radius: 15px; flex-shrink: 0;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+  cursor: pointer; padding: 0; transition: background .15s, transform .1s;
+}
+.brand-mark:hover { background: rgba(255,255,255,.28); }
+.brand-mark:active { transform: scale(.95); }
+.brand-text h1 { font-size: 21px; font-weight: 700; letter-spacing: -.2px; }
+.brand-text p { font-size: 13px; opacity: .82; margin-top: 1px; }
+.header-stats { margin-left: auto; display: flex; gap: 10px; }
+.hstat {
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.16);
+  border-radius: 12px; padding: 9px 16px; text-align: center; min-width: 78px;
+}
+.hstat b { display: block; font-size: 20px; font-weight: 700; line-height: 1.1; }
+.hstat span { font-size: 11px; opacity: .8; }
+
+/* ---------------- Layout ---------------- */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 26px 24px 64px; }
+
+/* ---------------- Search ---------------- */
+.search-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); padding: 18px 20px; margin-bottom: 26px;
+}
+.search-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 7px; }
+.search-field { display: flex; gap: 10px; }
+.search-input-box { position: relative; flex: 1; }
+.search-input-box > svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+#searchInput {
+  width: 100%; border: 1.6px solid var(--border); border-radius: 11px;
+  padding: 13px 14px 13px 42px; font-size: 15.5px; font-family: inherit; color: var(--ink);
+  background: var(--surface-2); transition: border-color .15s, background .15s, box-shadow .15s;
+}
+#searchInput::placeholder { color: var(--faint); }
+#searchInput:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(14,116,144,.10); }
+.btn-clear { background: var(--surface-2); border: 1.6px solid var(--border); color: var(--muted); border-radius: 11px; padding: 0 18px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: .15s; }
+.btn-clear:hover { background: #fff; color: var(--ink); border-color: var(--faint); }
+
+/* ---------------- Home action bar ---------------- */
+.home-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+.home-bar-text b { font-size: 18px; font-weight: 700; letter-spacing: -.2px; display: block; }
+.home-bar-text span { font-size: 13.5px; color: var(--muted); }
+.btn-add-primary.solid { margin-left: auto; background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(14,116,144,.3); }
+.btn-add-primary.solid:hover { background: var(--primary-dark); }
+
+/* ---------------- Section heads ---------------- */
+.floor-head { display: flex; align-items: center; gap: 12px; margin: 30px 2px 16px; }
+.floor-pill { font-size: 12px; font-weight: 700; letter-spacing: .4px; color: #fff; background: var(--navy); padding: 5px 13px; border-radius: 999px; }
+.floor-head .line { flex: 1; height: 1px; background: var(--border); }
+.floor-head .count { font-size: 12.5px; color: var(--faint); font-weight: 500; }
+
+/* ---------------- Department grid ---------------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(252px, 1fr)); gap: 16px; }
+.dept {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); cursor: pointer; overflow: hidden;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s;
+  display: flex; flex-direction: column;
+}
+.dept:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #cfe0e8; }
+.dept-top { padding: 17px 18px 14px; display: flex; align-items: center; gap: 13px; }
+.dept-icon { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.dept-name { font-size: 16.5px; font-weight: 700; letter-spacing: -.2px; }
+.dept-floor { font-size: 12px; color: var(--faint); margin-top: 1px; }
+.dept-body { padding: 0 18px 17px; margin-top: auto; }
+.status-line { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.dot-green { background: #21a16c; } .dot-amber { background: #d9870a; } .dot-red { background: #d6483a; } .dot-gray { background: #c2cfd8; }
+.status-text { color: var(--muted); }
+.status-text b { color: var(--ink); font-weight: 600; }
+.dept-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 11px; }
+.dept-foot { display: flex; align-items: center; justify-content: space-between; padding: 11px 18px; border-top: 1px solid var(--border); background: var(--surface-2); }
+.dept-foot .num { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.dept-foot .go { font-size: 12.5px; color: var(--primary); font-weight: 700; display: flex; align-items: center; gap: 4px; }
+
+/* work chips */
+.chip { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+
+/* ---------------- Detail view ---------------- */
+.detail { animation: fade .2s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.back-btn { display: inline-flex; align-items: center; gap: 7px; background: none; border: none; color: var(--primary); font-size: 14px; font-weight: 600; cursor: pointer; padding: 4px 2px; margin-bottom: 14px; }
+.back-btn:hover { color: var(--primary-dark); }
+.detail-hero {
+  background: linear-gradient(120deg, #0e7490, #0c5e74); color: #fff;
+  border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow-md);
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.detail-hero .dh-icon { width: 56px; height: 56px; border-radius: 15px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.detail-hero h2 { font-size: 23px; font-weight: 700; letter-spacing: -.3px; }
+.detail-hero p { font-size: 13.5px; opacity: .85; margin-top: 2px; }
+.btn-add-primary {
+  margin-left: auto; background: #fff; color: var(--primary-dark); border: none;
+  border-radius: 12px; padding: 12px 20px; font-size: 14.5px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.14); transition: .15s;
+}
+.btn-add-primary:hover { transform: translateY(-1px); box-shadow: 0 7px 18px rgba(0,0,0,.2); }
+
+.timeline-head { display: flex; align-items: baseline; gap: 10px; margin: 26px 2px 14px; }
+.timeline-head h3 { font-size: 16px; font-weight: 700; }
+.timeline-head .sub { font-size: 13px; color: var(--faint); }
+
+.empty {
+  text-align: center; padding: 46px 24px; color: var(--muted);
+  background: var(--surface); border: 1.5px dashed var(--border); border-radius: var(--radius);
+}
+.empty svg { margin-bottom: 12px; opacity: .5; }
+.empty b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+.empty span { font-size: 13.5px; }
+
+/* records */
+.rec-list { display: flex; flex-direction: column; gap: 12px; }
+.rec {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); padding: 16px 18px; display: flex; gap: 16px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.rec:hover { border-color: #cfe0e8; box-shadow: var(--shadow-md); }
+.rec-date {
+  flex-shrink: 0; width: 62px; text-align: center; border-radius: 12px;
+  background: var(--primary-soft); color: var(--primary-dark);
+  padding: 9px 4px; align-self: flex-start;
+}
+.rec-date .d { font-size: 20px; font-weight: 800; line-height: 1; }
+.rec-date .m { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; margin-top: 2px; }
+.rec-date .y { font-size: 11px; opacity: .7; margin-top: 1px; }
+.rec-main { flex: 1; min-width: 0; }
+.rec-room { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 7px; }
+.rec-room .room-tag { background: var(--navy); color: #fff; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 7px; }
+.rec-room .room-none { color: var(--faint); font-weight: 500; font-style: italic; }
+.rec-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.rec-note { font-size: 13.5px; color: #3f4f5b; }
+.rec-meta { font-size: 12.5px; color: var(--faint); margin-top: 7px; display: flex; align-items: center; gap: 6px; }
+.rec-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+.icon-btn { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: .15s; color: var(--muted); }
+.icon-btn:hover { background: #fff; border-color: var(--faint); color: var(--ink); }
+.icon-btn.del:hover { background: var(--red-soft); border-color: #f1c4be; color: var(--red); }
+
+/* search result group */
+.sr-group { margin-bottom: 22px; }
+.sr-group:last-child { margin-bottom: 0; }
+.sr-group-head { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; }
+.sr-room-badge { background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; padding: 5px 13px; border-radius: 9px; }
+.sr-room-sub { font-size: 12.5px; color: var(--faint); }
+
+/* ---------------- Kamers (doorloop) ---------------- */
+.room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.room {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); overflow: hidden; display: flex; flex-direction: column;
+}
+.room-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 16px 8px; }
+.room-nr { font-size: 17px; font-weight: 800; letter-spacing: -.2px; }
+.room-badge { font-size: 11.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; color: #fff; white-space: nowrap; }
+.room-body { padding: 0 16px 15px; flex: 1; display: flex; flex-direction: column; }
+.room-status-text { font-size: 14px; color: var(--muted); }
+.room-status-text b { color: var(--ink); }
+.room-sub { font-size: 12px; color: var(--faint); margin-top: 2px; }
+.room-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.room-steps { display: flex; gap: 4px; margin-top: 11px; }
+.room-steps span { flex: 1; height: 5px; border-radius: 3px; background: var(--border); }
+.btn-room {
+  display: block; width: 100%; border: none; border-radius: 12px; padding: 13px 14px;
+  font-size: 15px; font-weight: 700; color: #fff; cursor: pointer; font-family: inherit;
+  transition: filter .15s, transform .1s; margin-top: 13px;
+}
+.btn-room:hover { filter: brightness(1.09); }
+.btn-room:active { transform: scale(.98); }
+.room-links { display: flex; justify-content: center; gap: 16px; margin-top: 9px; }
+.room-undo { background: none; border: none; color: var(--faint); font-size: 12px; cursor: pointer; font-family: inherit; text-decoration: underline; }
+.room-undo:hover { color: var(--muted); }
+.room-note { font-size: 12.5px; color: var(--muted); margin-top: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; }
+.room.clickable { cursor: pointer; transition: transform .16s ease, box-shadow .16s ease, border-color .16s; }
+.room.clickable:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #cfe0e8; }
+
+/* kamer-menu */
+.now-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 20px 22px; }
+.now-card .now-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+.now-card .now-title { font-size: 20px; font-weight: 800; letter-spacing: -.3px; margin-top: 2px; }
+.now-card .btn-room { max-width: 460px; font-size: 16px; padding: 15px 16px; }
+
+/* tijdlijn op de kamerpagina */
+.tl-list { display: flex; flex-direction: column; gap: 10px; }
+.tl-row { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 15px; box-shadow: var(--shadow-sm); }
+.tl-row.note { background: #fffcf0; border-color: #eee3bd; }
+.tl-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+.tl-main { flex: 1; min-width: 0; }
+.tl-txt { font-size: 14px; color: var(--ink); }
+.tl-date { font-size: 12px; color: var(--faint); margin-top: 2px; }
+
+/* ---------------- Modal ---------------- */
+.overlay { position: fixed; inset: 0; background: rgba(19,40,55,.5); backdrop-filter: blur(2px); display: none; align-items: flex-start; justify-content: center; z-index: 60; padding: 5vh 16px 40px; overflow-y: auto; }
+.overlay.show { display: flex; }
+.modal { background: var(--surface); border-radius: 18px; width: 100%; max-width: 580px; box-shadow: var(--shadow-lg); overflow: hidden; animation: pop .18s ease; }
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); z-index: 100; display: flex; align-items: center; gap: 12px; background: var(--green); color: #fff; padding: 16px 24px; border-radius: 14px; box-shadow: var(--shadow-lg); font-size: 17px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast .toast-check { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.25); font-size: 17px; }
+.modal-head { padding: 19px 22px; background: linear-gradient(120deg, #0e7490, #0c5e74); color: #fff; display: flex; align-items: center; justify-content: space-between; }
+.modal-head h3 { font-size: 18px; font-weight: 700; }
+.modal-head p { font-size: 12.5px; opacity: .8; margin-top: 1px; }
+.x-btn { width: 34px; height: 34px; border-radius: 9px; border: none; background: rgba(255,255,255,.18); color: #fff; font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: .15s; }
+.x-btn:hover { background: rgba(255,255,255,.32); }
+.modal-body { padding: 22px; }
+.field { margin-bottom: 16px; }
+.field > label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.field-row { display: flex; gap: 12px; }
+.field-row .field { flex: 1; }
+input[type=text], input[type=date], textarea {
+  width: 100%; border: 1.6px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  font-size: 14.5px; font-family: inherit; color: var(--ink); background: var(--surface-2); transition: .15s;
+}
+select {
+  width: 100%; border: 1.6px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  font-size: 14.5px; font-family: inherit; color: var(--ink); background: var(--surface-2); cursor: pointer; transition: .15s;
+}
+select:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(14,116,144,.1); }
+input:focus, textarea:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(14,116,144,.1); }
+input:disabled { color: var(--muted); }
+textarea { resize: vertical; min-height: 72px; }
+.work-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.work-toggle {
+  display: inline-flex; align-items: center; gap: 6px; border: 1.6px solid var(--border);
+  background: var(--surface-2); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 600;
+  cursor: pointer; user-select: none; transition: .13s; color: var(--muted);
+}
+.work-toggle:hover { border-color: var(--faint); }
+.work-toggle .swatch { width: 10px; height: 10px; border-radius: 50%; }
+.work-toggle.on { color: var(--ink); border-width: 1.6px; }
+.modal-foot { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
+.btn-ghost { background: var(--surface-2); border: 1.6px solid var(--border); color: var(--muted); border-radius: 11px; padding: 11px 18px; font-size: 14px; font-weight: 600; cursor: pointer; transition: .15s; }
+.btn-ghost:hover { background: #fff; color: var(--ink); }
+.btn-primary { background: var(--primary); border: none; color: #fff; border-radius: 11px; padding: 11px 22px; font-size: 14px; font-weight: 700; cursor: pointer; transition: .15s; box-shadow: 0 3px 10px rgba(14,116,144,.28); }
+.btn-primary:hover { background: var(--primary-dark); }
+
+@media (max-width: 560px) {
+  .header-stats { width: 100%; margin-left: 0; }
+  .hstat { flex: 1; }
+  .field-row { flex-direction: column; gap: 0; }
+  .btn-add-primary { margin-left: 0; width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <button class="brand-mark" onclick="goHome()" title="Naar het overzicht">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 11.5 L12 4 L21 11.5"/><path d="M5 10 V20 H19 V10"/><rect x="10" y="13" width="4" height="7"/>
+      </svg>
+    </button>
+    <div class="brand-text">
+      <h1>Kamerbeheer</h1>
+      <p>Registratie van opknapbeurten per afdeling</p>
+    </div>
+    <div class="header-stats" id="headerStats"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="search-card">
+    <div class="search-label">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0e7490" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      Kamer opzoeken
+    </div>
+    <div class="search-field">
+      <div class="search-input-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fb1bf" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        <input type="text" id="searchInput" placeholder="Typ een kamernummer, bijv. 101…" oninput="renderSearch()" autocomplete="off">
+      </div>
+      <button class="btn-clear" onclick="clearSearch()">Wissen</button>
+    </div>
+  </div>
+
+  <div id="searchResults"></div>
+  <div id="main"></div>
+</div>
+
+<!-- Modal -->
+<div class="overlay" id="modal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle">Opknapbeurt</h3>
+        <p id="modalSubtitle"></p>
+      </div>
+      <button class="x-btn" onclick="closeModal()">&#10005;</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="toast-check">&#10003;</span><span id="toastMsg">Opgeslagen</span></div>
+
+<script>
+/* ============ Gegevens ============ */
+var DEPTS = [
+  { id:'zee',         naam:'De Zee',        verd:1, icon:'waves',  tint:'#0e7490' },
+  { id:'haven',       naam:'De Haven',      verd:1, icon:'anchor', tint:'#0e7490' },
+  { id:'strand',      naam:'Het Strand',    verd:1, icon:'sun',    tint:'#d9870a' },
+  { id:'duinen',      naam:'De Duinen',     verd:1, icon:'dune',   tint:'#16855c' },
+  { id:'pier',        naam:'De Pier',       verd:2, icon:'ship',   tint:'#1d6fb8' },
+  { id:'meerpaal',    naam:'Meerpaal',      verd:2, icon:'post',   tint:'#7c5a2e' },
+  { id:'schelpen',    naam:'Schelpen',      verd:2, icon:'shell',  tint:'#c2557f' },
+  { id:'branding',    naam:'Branding',      verd:2, icon:'surf',   tint:'#0e7490' },
+  { id:'vuurtoren12', naam:'Vuurtoren 1/2', verd:3, icon:'tower',  tint:'#c2410c' },
+  { id:'vuurtoren34', naam:'Vuurtoren 3/4', verd:3, icon:'tower',  tint:'#c2410c' }
+];
+
+var WORK = [
+  { id:'vloer',       label:'Nieuwe vloer',  bg:'#fbeede', fg:'#9a5b15', dot:'#c47d23' },
+  { id:'behang',      label:'Behang',        bg:'#efe7fb', fg:'#5b3da0', dot:'#7c5bc4' },
+  { id:'schilderen',  label:'Schilderen',    bg:'#e1eefb', fg:'#1d5fa0', dot:'#2f7fc9' },
+  { id:'plafond',     label:'Plafond',       bg:'#eef1f4', fg:'#4a5b68', dot:'#7b8c98' },
+  { id:'keuken',      label:'Keuken',        bg:'#fde9e6', fg:'#b23b2c', dot:'#d65a48' },
+  { id:'badkamer',    label:'Badkamer',      bg:'#dcf3f5', fg:'#0c6877', dot:'#1898ab' },
+  { id:'ramen',       label:'Ramen',         bg:'#e3f0fb', fg:'#2266a8', dot:'#3d8ad1' },
+  { id:'deuren',      label:'Deuren',        bg:'#e2f4ea', fg:'#1a7a52', dot:'#2da06f' },
+  { id:'verlichting', label:'Verlichting',   bg:'#fcf3da', fg:'#9a7510', dot:'#c8a01f' },
+  { id:'meubilair',   label:'Meubilair',     bg:'#f0eadf', fg:'#7a6336', dot:'#a48a52' },
+  { id:'overig',      label:'Overig',        bg:'#eaeef1', fg:'#566570', dot:'#8595a0' }
+];
+
+/* !!! VOORBEELDNUMMERS — vervang deze door de echte kamernummers per afdeling !!! */
+var KAMERS = {
+  zee:         ['101','102','103','104','105','106'],
+  haven:       ['107','108','109','110','111','112'],
+  strand:      ['113','114','115','116','117','118'],
+  duinen:      ['119','120','121','122','123','124'],
+  pier:        ['201','202','203','204','205','206'],
+  meerpaal:    ['207','208','209','210','211','212'],
+  schelpen:    ['213','214','215','216','217','218'],
+  branding:    ['219','220','221','222','223','224'],
+  vuurtoren12: ['301','302','303','304','305','306'],
+  vuurtoren34: ['307','308','309','310','311','312']
+};
+
+/* Doorloop van een kamer nadat een bewoner vertrekt */
+var KSTAT_ORDER = ['bewoond','check','leeghalen','opknappen','schoonmaken','inrichten','klaar'];
+var KSTAT = {
+  bewoond:     { kort:'Bewoond',      label:'Geen actie nodig',                kleur:'#8595a0', btn:'Kamer is vrijgekomen' },
+  check:       { kort:'Check nodig',  label:'Checken wat er moet gebeuren',    kleur:'#d6483a', btn:'Check doen' },
+  leeghalen:   { kort:'Leeghalen',    label:'Kamer leeghalen',                 kleur:'#d9870a', btn:'✓ Kamer is leeg' },
+  opknappen:   { kort:'Opknappen',    label:'Opknappen',                       kleur:'#7c5bc4', btn:'✓ Opknappen is klaar' },
+  schoonmaken: { kort:'Schoonmaken',  label:'Schoonmaken',                     kleur:'#2f7fc9', btn:'✓ Kamer is schoongemaakt' },
+  inrichten:   { kort:'Inrichten',    label:'Spullen er weer in (bed, kasten…)', kleur:'#b45309', btn:'✓ Kamer is ingericht' },
+  klaar:       { kort:'Klaar ✓', label:'Klaar voor nieuwe bewoner',       kleur:'#16855c', btn:'Nieuwe bewoner erin' }
+};
+
+var ICONS = {
+  waves:'<path d="M2 13 Q6 9 10 13 Q14 17 18 13 Q20 11 22 13"/><path d="M2 18 Q6 14 10 18 Q14 22 18 18 Q20 16 22 18"/>',
+  anchor:'<circle cx="12" cy="5" r="2.6"/><line x1="12" y1="7.6" x2="12" y2="21"/><path d="M5 14 Q5 19 12 19 Q19 19 19 14"/><line x1="5" y1="14" x2="8.5" y2="14"/><line x1="15.5" y1="14" x2="19" y2="14"/>',
+  sun:'<circle cx="12" cy="12" r="4.2"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.5" y1="5.5" x2="7.2" y2="7.2"/><line x1="16.8" y1="16.8" x2="18.5" y2="18.5"/><line x1="18.5" y1="5.5" x2="16.8" y2="7.2"/><line x1="7.2" y1="16.8" x2="5.5" y2="18.5"/>',
+  dune:'<path d="M2 19 Q7 11 12 15 Q17 19 22 12"/><path d="M2 19 H22"/><path d="M12 15 V8"/><path d="M12 8 Q10 9 9.5 10"/>',
+  ship:'<path d="M3 17 Q7 14 12 17 Q17 20 21 17"/><path d="M6 14 V8 L12 5 L18 8 V14"/><line x1="12" y1="5" x2="12" y2="14"/>',
+  post:'<line x1="12" y1="3" x2="12" y2="21"/><path d="M12 3 Q9 4 8 5.5"/><path d="M12 7 Q9.5 8 8.5 9.5"/><line x1="7" y1="21" x2="17" y2="21"/>',
+  shell:'<path d="M12 21 Q4 17 4 10 Q4 4 12 4 Q20 4 20 10 Q20 17 12 21Z"/><path d="M12 4 V21"/><path d="M5 9 Q12 11 19 9"/>',
+  surf:'<path d="M2 13 Q6 6 10 13 Q14 20 18 13 Q20 9.5 22 13"/>',
+  tower:'<path d="M9.5 3 H14.5 L15.5 21 H8.5 Z"/><line x1="7" y1="21" x2="17" y2="21"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="14" x2="15" y2="14"/><circle cx="12" cy="5.5" r="1.3"/>'
+};
+
+var VERD_LABEL = { 1:'Verdieping 1', 2:'Verdieping 2', 3:'Verdieping 3' };
+var MND_KORT = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+var MND_LANG = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+
+/* ============ Opslag ============ */
+function load() { try { return JSON.parse(localStorage.getItem('kamerbeheer_v3') || '{}'); } catch(e){ return {}; } }
+function save(d) { localStorage.setItem('kamerbeheer_v3', JSON.stringify(d)); }
+function records(id) {
+  var list = (load()[id] || []).slice();
+  list.sort(function(a,b){ return a.datum < b.datum ? 1 : (a.datum > b.datum ? -1 : 0); });
+  return list;
+}
+function addRecord(id, rec) {
+  var d = load(); if (!d[id]) d[id] = [];
+  rec.rid = Date.now().toString(36) + Math.floor(Math.random()*9999).toString(36);
+  d[id].push(rec); save(d);
+}
+function updateRecord(id, rid, v) {
+  var d = load();
+  (d[id]||[]).forEach(function(r){ if (r.rid===rid){ r.datum=v.datum; r.werk=v.werk; r.note=v.note; r.kamer=v.kamer; r.door=v.door; } });
+  save(d);
+}
+function findRecord(id, rid) {
+  var l = load()[id] || []; for (var i=0;i<l.length;i++) if (l[i].rid===rid) return l[i]; return null;
+}
+function removeRecord(id, rid) {
+  var d = load(); d[id] = (d[id]||[]).filter(function(r){ return r.rid!==rid; }); save(d);
+}
+
+/* kamerstatussen (doorloop) */
+function roomsLoad(){ try { return JSON.parse(localStorage.getItem('kamerbeheer_rooms_v1') || '{}'); } catch(e){ return {}; } }
+function roomsSave(d){ localStorage.setItem('kamerbeheer_rooms_v1', JSON.stringify(d)); }
+function roomState(deptId, nr){
+  var d = roomsLoad();
+  return (d[deptId] && d[deptId][nr]) || { status:'bewoond', werk:[], note:'', sinds:null };
+}
+function setRoomState(deptId, nr, st){
+  var d = roomsLoad(); if (!d[deptId]) d[deptId] = {};
+  d[deptId][nr] = st; roomsSave(d);
+}
+/* logboek: elke stap en elke opmerking komt met datum in de geschiedenis van de kamer */
+function roomLogAdd(st, txt, type, datum){
+  if (!st.log) st.log = [];
+  st.log.push({
+    id: Date.now().toString(36) + Math.floor(Math.random()*9999).toString(36),
+    d: datum || today(), ts: Date.now(), txt: txt, type: type || 'stap'
+  });
+}
+
+/* ============ Helpers ============ */
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function today(){ return new Date().toISOString().split('T')[0]; }
+function deptById(id){ for (var i=0;i<DEPTS.length;i++) if (DEPTS[i].id===id) return DEPTS[i]; return null; }
+function workById(id){ for (var i=0;i<WORK.length;i++) if (WORK[i].id===id) return WORK[i]; return null; }
+function deptIconSvg(dept, size, stroke){
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="'+(stroke||dept.tint)+'" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[dept.icon]||'')+'</svg>';
+}
+function fmtLong(s){ var p=(s||'').split('-'); if(p.length!==3) return esc(s); return parseInt(p[2])+' '+MND_LANG[parseInt(p[1])-1]+' '+p[0]; }
+function daysAgo(s){ return Math.floor((Date.now()-new Date(s+'T00:00:00').getTime())/86400000); }
+function agoText(s){
+  var d = daysAgo(s);
+  if (d <= 0) return 'vandaag';
+  if (d === 1) return 'gisteren';
+  if (d < 31) return d+' dagen geleden';
+  if (d < 365) { var m=Math.round(d/30); return m+' '+(m===1?'maand':'maanden')+' geleden'; }
+  var j=Math.floor(d/365); return j+' '+(j===1?'jaar':'jaar')+' geleden';
+}
+function statusDot(s){ var d=daysAgo(s); if(d>730) return 'dot-red'; if(d>365) return 'dot-amber'; return 'dot-green'; }
+function workChips(list, max){
+  var out=''; var arr = list||[]; var n = max?Math.min(max,arr.length):arr.length;
+  for (var i=0;i<n;i++){ var w=workById(arr[i]); if(w) out+='<span class="chip" style="background:'+w.bg+';color:'+w.fg+'">'+esc(w.label)+'</span>'; }
+  if (max && arr.length>max) out+='<span class="chip" style="background:#eef1f4;color:#6b7d8c">+'+(arr.length-max)+'</span>';
+  return out;
+}
+function dateBlock(s){
+  var p=(s||'').split('-'); if(p.length!==3) return '<div class="d">?</div>';
+  return '<div class="d">'+parseInt(p[2])+'</div><div class="m">'+MND_KORT[parseInt(p[1])-1]+'</div><div class="y">'+p[0]+'</div>';
+}
+
+/* ============ State ============ */
+var currentDept = null;
+var currentRoom = null;   // { deptId, nr } — geopende kamerpagina
+var formWork = [];   // toevoegen
+var modalWork = [];  // bewerken
+var modalCtx = null;
+
+/* ============ Header stats ============ */
+function renderHeaderStats(){
+  var d=load(), totaal=0, jaar=new Date().getFullYear()+'', ditJaar=0;
+  DEPTS.forEach(function(a){ var r=d[a.id]||[]; totaal+=r.length; r.forEach(function(x){ if(x.datum&&x.datum.indexOf(jaar)===0) ditJaar++; }); });
+  var rd=roomsLoad(), bezig=0;
+  DEPTS.forEach(function(a){ var rooms=rd[a.id]||{}; Object.keys(rooms).forEach(function(nr){ var s=rooms[nr].status; if(s && s!=='bewoond') bezig++; }); });
+  document.getElementById('headerStats').innerHTML =
+    '<div class="hstat"><b>'+bezig+'</b><span>kamers bezig</span></div>'+
+    '<div class="hstat"><b>'+totaal+'</b><span>opknapbeurten</span></div>'+
+    '<div class="hstat"><b>'+ditJaar+'</b><span>in '+jaar+'</span></div>';
+}
+
+/* ============ Home (afdelingen) ============ */
+function renderHome(){
+  currentDept = null;
+  currentRoom = null;
+  var d = load();
+  var rd = roomsLoad();
+  var html = '';
+  html += '<div class="home-bar">';
+  html += '<div class="home-bar-text"><b>Afdelingen</b><span>Klik op een afdeling, of registreer direct een nieuwe opknapbeurt.</span></div>';
+  html += '<button class="btn-add-primary solid" onclick="openAddModal(null)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Opknapbeurt toevoegen</button>';
+  html += '</div>';
+  [1,2,3].forEach(function(v){
+    var inFloor = DEPTS.filter(function(a){return a.verd===v;});
+    html += '<div class="floor-head"><span class="floor-pill">'+VERD_LABEL[v]+'</span><span class="count">'+inFloor.length+' afdelingen</span><span class="line"></span></div>';
+    html += '<div class="grid">';
+    inFloor.forEach(function(a){
+      var recs = (d[a.id]||[]).slice().sort(function(x,y){ return x.datum<y.datum?1:-1; });
+      var last = recs[0];
+      var statusHtml, chips='';
+      if (!last){
+        statusHtml = '<span class="dot dot-gray"></span><span class="status-text">Nog niet geregistreerd</span>';
+      } else {
+        statusHtml = '<span class="dot '+statusDot(last.datum)+'"></span><span class="status-text">Laatst <b>'+agoText(last.datum)+'</b></span>';
+        chips = '<div class="dept-chips">'+workChips(last.werk,3)+'</div>';
+      }
+      // kamers in behandeling / klaar
+      var rooms = rd[a.id]||{}; var busy=0, ready=0;
+      Object.keys(rooms).forEach(function(nr){ var s=rooms[nr].status; if(s==='klaar') ready++; else if(s && s!=='bewoond') busy++; });
+      var roomLines = '';
+      if (busy) roomLines += '<div class="status-line" style="margin-top:5px"><span class="dot dot-red"></span><span class="status-text"><b>'+busy+'</b> kamer'+(busy!==1?'s':'')+' in behandeling</span></div>';
+      if (ready) roomLines += '<div class="status-line" style="margin-top:5px"><span class="dot dot-green"></span><span class="status-text"><b>'+ready+'</b> kamer'+(ready!==1?'s':'')+' klaar voor bewoner</span></div>';
+      html += '<div class="dept" onclick="openDept(\''+a.id+'\')">';
+      html += '<div class="dept-top"><div class="dept-icon" style="background:'+a.tint+'14">'+deptIconSvg(a,24)+'</div>';
+      html += '<div><div class="dept-name">'+esc(a.naam)+'</div><div class="dept-floor">Verdieping '+v+'</div></div></div>';
+      html += '<div class="dept-body"><div class="status-line">'+statusHtml+'</div>'+chips+roomLines+'</div>';
+      html += '<div class="dept-foot"><span class="num">'+recs.length+' registratie'+(recs.length!==1?'s':'')+'</span><span class="go">Openen'+
+              ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0e7490" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></div>';
+      html += '</div>';
+    });
+    html += '</div>';
+  });
+  document.getElementById('main').innerHTML = html;
+}
+
+/* ============ Detail van afdeling ============ */
+function openDept(id){
+  currentDept = id;
+  currentRoom = null;
+  clearSearchSilent();
+  renderDept();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function renderDept(){
+  var a = deptById(currentDept); if(!a) return;
+  var recs = records(a.id);
+  var html = '<div class="detail">';
+  html += '<button class="back-btn" onclick="renderHome()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0e7490" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg> Terug naar overzicht</button>';
+  html += '<div class="detail-hero"><div class="dh-icon">'+deptIconSvg(a,28,'#fff')+'</div>';
+  html += '<div><h2>'+esc(a.naam)+'</h2><p>'+VERD_LABEL[a.verd]+' &nbsp;·&nbsp; '+recs.length+' opknapbeurt'+(recs.length!==1?'en':'')+' geregistreerd</p></div>';
+  html += '<button class="btn-add-primary" onclick="openAddModal(\''+a.id+'\')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0c5e74" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Opknapbeurt toevoegen</button>';
+  html += '</div>';
+  var kamers = KAMERS[a.id] || [];
+  if (kamers.length){
+    html += '<div class="timeline-head"><h3>Kamers</h3><span class="sub">tik op de knop als een stap klaar is</span></div>';
+    html += '<div class="room-grid">'+kamers.map(function(nr){ return roomCard(a.id, nr); }).join('')+'</div>';
+  }
+  html += '<div class="timeline-head"><h3>Geschiedenis van opknapbeurten</h3><span class="sub">nieuwste eerst</span></div>';
+  if (recs.length===0){
+    html += emptyState('Nog geen registraties', 'Voeg de eerste opknapbeurt toe met de knop hierboven.');
+  } else {
+    html += '<div class="rec-list">'+recs.map(function(r){ return recordCard(a.id, r, false); }).join('')+'</div>';
+  }
+  html += '</div>';
+  document.getElementById('main').innerHTML = html;
+}
+
+/* ============ Kamerkaart + doorloop-acties ============ */
+function roomCard(deptId, nr, showDept){
+  var a = deptById(deptId);
+  var st = roomState(deptId, nr);
+  var S = KSTAT[st.status] || KSTAT.bewoond;
+  var h = '<div class="room clickable" style="border-top:4px solid '+S.kleur+'" onclick="openRoom(\''+deptId+'\',\''+esc(nr)+'\')" title="Klik voor de geschiedenis van deze kamer">';
+  h += '<div class="room-head"><div><span class="room-nr">Kamer '+esc(nr)+'</span>';
+  if (showDept && a) h += '<div class="room-sub" style="margin-top:0">'+esc(a.naam)+' · '+VERD_LABEL[a.verd]+'</div>';
+  h += '</div><span class="room-badge" style="background:'+S.kleur+'">'+esc(S.kort)+'</span></div>';
+  h += '<div class="room-body">';
+  if (st.status==='bewoond'){
+    h += '<div class="room-status-text">Geen actie nodig.</div>';
+  } else if (st.status==='klaar'){
+    h += '<div class="room-status-text">De kamer is <b>klaar voor een nieuwe bewoner</b>.</div>';
+  } else {
+    h += '<div class="room-status-text">Nu te doen: <b>'+esc(S.label)+'</b></div>';
+  }
+  if (st.sinds && st.status!=='bewoond') h += '<div class="room-sub">sinds '+agoText(st.sinds)+'</div>';
+  if ((st.werk||[]).length && st.status!=='bewoond' && st.status!=='klaar'){
+    h += '<div class="room-chips">'+workChips(st.werk)+'</div>';
+  }
+  if (st.note) h += '<div class="room-note">&#9998; '+esc(st.note)+'</div>';
+  // voortgangsbalkje (5 stappen na vrijkomen)
+  if (st.status!=='bewoond'){
+    var steps = ['check','leeghalen','opknappen','schoonmaken','inrichten'];
+    var idx = st.status==='klaar' ? steps.length : steps.indexOf(st.status);
+    h += '<div class="room-steps">'+steps.map(function(s,i){
+      var c = i<idx ? '#16855c' : (i===idx ? S.kleur : '');
+      return '<span'+(c?' style="background:'+c+'"':'')+'></span>';
+    }).join('')+'</div>';
+  }
+  h += '<button class="btn-room" style="background:'+S.kleur+'" onclick="event.stopPropagation();roomAction(\''+deptId+'\',\''+esc(nr)+'\')">'+esc(S.btn)+'</button>';
+  if (st.status!=='bewoond'){
+    h += '<div class="room-links"><button class="room-undo" onclick="event.stopPropagation();roomBack(\''+deptId+'\',\''+esc(nr)+'\')">stap terug</button></div>';
+  }
+  h += '</div></div>';
+  return h;
+}
+
+function roomAction(deptId, nr){
+  var st = roomState(deptId, nr);
+  if (st.status==='bewoond'){
+    st.status='check'; st.werk=[]; st.note=''; st.sinds=today();
+    roomLogAdd(st, 'Kamer vrijgekomen — check nodig');
+    setRoomState(deptId, nr, st); refresh();
+    showToast('Kamer '+nr+' vrijgekomen — eerst checken');
+  } else if (st.status==='check'){
+    openRoomCheckModal(deptId, nr);
+  } else if (st.status==='leeghalen'){
+    st.status = (st.werk && st.werk.length) ? 'opknappen' : 'schoonmaken';
+    st.sinds=today();
+    roomLogAdd(st, st.status==='opknappen' ? 'Kamer leeggehaald — opknappen kan beginnen' : 'Kamer leeggehaald — schoonmaken kan beginnen');
+    setRoomState(deptId, nr, st); refresh();
+    showToast(st.status==='opknappen' ? 'Kamer '+nr+' is leeg — nu opknappen' : 'Kamer '+nr+' is leeg — nu schoonmaken');
+  } else if (st.status==='opknappen'){
+    // klaar met opknappen → automatisch registreren in de geschiedenis
+    addRecord(deptId, { datum:today(), werk:(st.werk||[]).slice(), note:st.note||'', kamer:nr, door:'' });
+    st.status='schoonmaken'; st.sinds=today();
+    roomLogAdd(st, 'Opknappen klaar — opknapbeurt geregistreerd');
+    setRoomState(deptId, nr, st); refresh();
+    showToast('Opknapbeurt kamer '+nr+' geregistreerd — nu schoonmaken');
+  } else if (st.status==='schoonmaken'){
+    st.status='inrichten'; st.sinds=today();
+    roomLogAdd(st, 'Kamer schoongemaakt');
+    setRoomState(deptId, nr, st); refresh();
+    showToast('Kamer '+nr+' is schoon — nu inrichten');
+  } else if (st.status==='inrichten'){
+    st.status='klaar'; st.sinds=today();
+    roomLogAdd(st, 'Kamer ingericht — klaar voor nieuwe bewoner');
+    setRoomState(deptId, nr, st); refresh();
+    showToast('Kamer '+nr+' is klaar voor een nieuwe bewoner');
+  } else if (st.status==='klaar'){
+    if(!confirm('Kamer '+nr+': is er een nieuwe bewoner ingetrokken?')) return;
+    st.status='bewoond'; st.werk=[]; st.note=''; st.sinds=today();
+    roomLogAdd(st, 'Nieuwe bewoner ingetrokken');
+    setRoomState(deptId, nr, st); refresh();
+    showToast('Kamer '+nr+' is weer bewoond');
+  }
+}
+
+function roomBack(deptId, nr){
+  var st = roomState(deptId, nr);
+  var i = KSTAT_ORDER.indexOf(st.status);
+  if (i<=0) return;
+  var prev = KSTAT_ORDER[i-1];
+  if (prev==='opknappen' && !(st.werk && st.werk.length)) prev='leeghalen'; // opknappen was overgeslagen
+  st.status=prev;
+  roomLogAdd(st, 'Stap terug gezet naar: '+KSTAT[prev].kort.replace(' ✓',''));
+  setRoomState(deptId, nr, st); refresh();
+  showToast('Kamer '+nr+': één stap terug gezet');
+}
+
+function openRoomCheckModal(deptId, nr){
+  var a = deptById(deptId);
+  var st = roomState(deptId, nr);
+  modalCtx = { mode:'roomcheck', deptId:deptId, nr:nr };
+  modalWork = (st.werk||[]).slice();
+  document.getElementById('modalTitle').textContent = 'Check kamer '+nr;
+  document.getElementById('modalSubtitle').textContent = (a?a.naam:'')+' · Wat moet er gebeuren?';
+  var h = '';
+  h += '<div class="field"><label>Wat moet er gebeuren in deze kamer?</label><div class="work-grid" id="m_work">'+workToggleHtml(modalWork,'toggleModalWork')+'</div>';
+  h += '<p style="font-size:12.5px;color:#9fb1bf;margin-top:9px">Niets aangevinkt? Dan gaat de kamer na het leeghalen meteen door naar schoonmaken.</p></div>';
+  h += '<div class="field"><label>Toelichting <span style="font-weight:500;color:#9fb1bf">(optioneel)</span></label><textarea id="m_note" placeholder="Bijv. muur slaapkamer bijwerken…">'+esc(st.note||'')+'</textarea></div>';
+  h += '<div class="modal-foot"><button class="btn-ghost" onclick="closeModal()">Annuleren</button><button class="btn-primary" onclick="saveRoomCheck()">Check klaar — verder</button></div>';
+  document.getElementById('modalBody').innerHTML = h;
+  showModal();
+}
+/* ============ Kamer-menu (eigen pagina per kamer) ============ */
+function openRoom(deptId, nr){
+  currentRoom = { deptId:deptId, nr:nr };
+  currentDept = deptId;
+  clearSearchSilent();
+  renderRoom();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function renderRoom(){
+  if (!currentRoom) return;
+  var deptId = currentRoom.deptId, nr = currentRoom.nr;
+  var a = deptById(deptId);
+  var st = roomState(deptId, nr);
+  var S = KSTAT[st.status] || KSTAT.bewoond;
+
+  // opknapbeurten van deze kamer
+  var recs = records(deptId).filter(function(r){ return (r.kamer||'').trim().toLowerCase()===String(nr).toLowerCase(); });
+  var lastRec = recs[0];
+
+  // opmerkingen (gedateerd) en stappen-log apart
+  var logs = (st.log||[]).slice();
+  var notes = logs.filter(function(e){ return e.type==='note'; })
+                  .sort(function(x,y){ if (x.d!==y.d) return x.d<y.d?1:-1; return (y.ts||0)-(x.ts||0); });
+  var hist = logs.filter(function(e){ return e.type!=='note'; })
+                 .map(function(e){ return { d:e.d, ts:e.ts||0, kind:'stap', e:e }; })
+                 .concat(recs.map(function(r){ return { d:r.datum, ts:0, kind:'record', r:r }; }));
+  hist.sort(function(x,y){ if (x.d!==y.d) return x.d<y.d?1:-1; return (y.ts||0)-(x.ts||0); });
+
+  var html = '<div class="detail">';
+  html += '<button class="back-btn" onclick="openDept(\''+deptId+'\')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0e7490" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg> Terug naar '+esc(a?a.naam:'overzicht')+'</button>';
+
+  // hero in de kleur van de status
+  html += '<div class="detail-hero" style="background:linear-gradient(120deg,'+S.kleur+',#133b52)">';
+  html += '<div class="dh-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7"/><path d="M3 18h18"/><path d="M3 18v2"/><path d="M21 18v2"/><path d="M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg></div>';
+  html += '<div><h2>Kamer '+esc(nr)+'</h2><p>'+esc(a?a.naam:'')+' · '+VERD_LABEL[a.verd]+' &nbsp;·&nbsp; '+
+          (lastRec ? 'laatste opknapbeurt '+agoText(lastRec.datum) : 'nog geen opknapbeurt geregistreerd')+'</p></div>';
+  html += '<span class="room-badge" style="background:rgba(255,255,255,.22);font-size:13px;padding:7px 15px;margin-left:auto">'+esc(S.kort)+'</span>';
+  html += '</div>';
+
+  // ---- blok 1: nu te doen ----
+  html += '<div class="timeline-head"><h3>Nu te doen</h3></div>';
+  html += '<div class="now-card">';
+  html += '<div class="now-label" style="color:'+S.kleur+'">Huidige stap</div>';
+  if (st.status==='bewoond'){
+    html += '<div class="now-title">Geen actie nodig — de kamer is bewoond.</div>';
+  } else if (st.status==='klaar'){
+    html += '<div class="now-title">De kamer is klaar voor een nieuwe bewoner.</div>';
+  } else {
+    html += '<div class="now-title">'+esc(S.label)+'</div>';
+  }
+  if (st.sinds && st.status!=='bewoond') html += '<div class="room-sub">sinds '+agoText(st.sinds)+'</div>';
+  if ((st.werk||[]).length && st.status!=='bewoond' && st.status!=='klaar') html += '<div class="room-chips">'+workChips(st.werk)+'</div>';
+  if (st.note && st.status!=='bewoond' && st.status!=='klaar') html += '<div class="room-note">&#9998; '+esc(st.note)+'</div>';
+  if (st.status!=='bewoond'){
+    var steps = ['check','leeghalen','opknappen','schoonmaken','inrichten'];
+    var idx = st.status==='klaar' ? steps.length : steps.indexOf(st.status);
+    html += '<div class="room-steps" style="max-width:460px">'+steps.map(function(s,i){
+      var c = i<idx ? '#16855c' : (i===idx ? S.kleur : '');
+      return '<span'+(c?' style="background:'+c+'"':'')+'></span>';
+    }).join('')+'</div>';
+  }
+  html += '<button class="btn-room" style="background:'+S.kleur+'" onclick="roomAction(\''+deptId+'\',\''+esc(nr)+'\')">'+esc(S.btn)+'</button>';
+  if (st.status!=='bewoond'){
+    html += '<div class="room-links" style="justify-content:flex-start"><button class="room-undo" onclick="roomBack(\''+deptId+'\',\''+esc(nr)+'\')">stap terug (foutje hersteld)</button></div>';
+  }
+  html += '</div>';
+
+  // ---- blok 2: opmerkingen ----
+  html += '<div class="timeline-head"><h3>Opmerkingen</h3><span class="sub">'+notes.length+' opmerking'+(notes.length!==1?'en':'')+'</span></div>';
+  html += '<div style="margin:0 0 12px"><button class="btn-add-primary solid" style="margin-left:0" onclick="openRoomLogModal(\''+deptId+'\',\''+esc(nr)+'\')">'+
+          '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Opmerking toevoegen</button>'+
+          '<span style="font-size:12.5px;color:#9fb1bf;margin-left:12px">bijv. &quot;kamer komt 15 juli leeg&quot;</span></div>';
+  if (!notes.length){
+    html += '<p style="font-size:13.5px;color:#9fb1bf;margin:2px 2px 0">Nog geen opmerkingen bij deze kamer.</p>';
+  } else {
+    html += '<div class="tl-list">'+notes.map(function(e){
+      return '<div class="tl-row note"><span class="tl-dot" style="background:#c8a01f"></span><div class="tl-main">'+
+             '<div class="tl-txt">&#9998; '+esc(e.txt)+'</div><div class="tl-date">'+fmtLong(e.d)+'</div></div>'+
+             '<button class="icon-btn del" title="Opmerking verwijderen" onclick="removeLogNote(\''+deptId+'\',\''+esc(nr)+'\',\''+e.id+'\')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>';
+    }).join('')+'</div>';
+  }
+
+  // ---- blok 3: geschiedenis ----
+  html += '<div class="timeline-head"><h3>Geschiedenis</h3><span class="sub">alle stappen en opknapbeurten, nieuwste eerst</span></div>';
+  if (!hist.length){
+    html += emptyState('Nog geen geschiedenis', 'Zodra er iets gebeurt met deze kamer (stap aangetikt of opknapbeurt) zie je het hier.');
+  } else {
+    html += '<div class="tl-list">'+hist.map(function(it){
+      if (it.kind==='record') return recordCard(deptId, it.r, false);
+      return '<div class="tl-row"><span class="tl-dot" style="background:#8595a0"></span><div class="tl-main">'+
+             '<div class="tl-txt">'+esc(it.e.txt)+'</div><div class="tl-date">'+fmtLong(it.e.d)+'</div></div></div>';
+    }).join('')+'</div>';
+  }
+  html += '</div>';
+  document.getElementById('main').innerHTML = html;
+}
+
+function openRoomLogModal(deptId, nr){
+  var a = deptById(deptId);
+  modalCtx = { mode:'roomlog', deptId:deptId, nr:nr };
+  modalWork = [];
+  document.getElementById('modalTitle').textContent = 'Opmerking bij kamer '+nr;
+  document.getElementById('modalSubtitle').textContent = a ? (a.naam+' · '+VERD_LABEL[a.verd]) : '';
+  var h = '';
+  h += '<div class="field"><label>Datum</label><input type="date" id="m_datum" value="'+today()+'"></div>';
+  h += '<div class="field"><label>Opmerking</label><textarea id="m_note" placeholder="Bijv. kamer komt 15 juli leeg, bewoner verhuist naar De Haven…"></textarea></div>';
+  h += '<div class="modal-foot"><button class="btn-ghost" onclick="closeModal()">Annuleren</button><button class="btn-primary" onclick="saveRoomLog()">Opslaan</button></div>';
+  document.getElementById('modalBody').innerHTML = h;
+  showModal();
+}
+function saveRoomLog(){
+  if(!modalCtx || modalCtx.mode!=='roomlog') return;
+  var txt = document.getElementById('m_note').value.trim();
+  if(!txt){ alert('Vul een opmerking in.'); return; }
+  var datum = document.getElementById('m_datum').value || today();
+  var deptId = modalCtx.deptId, nr = modalCtx.nr;
+  var st = roomState(deptId, nr);
+  roomLogAdd(st, txt, 'note', datum);
+  setRoomState(deptId, nr, st);
+  closeModal(); refresh();
+  showToast('Opmerking bij kamer '+nr+' opgeslagen');
+}
+function removeLogNote(deptId, nr, id){
+  if(!confirm('Deze opmerking verwijderen?')) return;
+  var st = roomState(deptId, nr);
+  st.log = (st.log||[]).filter(function(e){ return e.id!==id; });
+  setRoomState(deptId, nr, st); refresh();
+  showToast('Opmerking verwijderd');
+}
+
+function saveRoomCheck(){
+  if(!modalCtx || modalCtx.mode!=='roomcheck') return;
+  var deptId = modalCtx.deptId, nr = modalCtx.nr;
+  var st = roomState(deptId, nr);
+  st.werk = modalWork.slice();
+  st.note = document.getElementById('m_note').value.trim();
+  st.status = 'leeghalen'; st.sinds = today();
+  var werkNamen = st.werk.map(function(id){ var w=workById(id); return w?w.label:id; });
+  roomLogAdd(st, 'Check gedaan'+(werkNamen.length ? ' — nodig: '+werkNamen.join(', ') : ' — alleen schoonmaken en inrichten nodig'));
+  setRoomState(deptId, nr, st);
+  closeModal(); refresh();
+  showToast('Check klaar — kamer '+nr+' kan leeggehaald worden');
+}
+
+function emptyState(title, sub){
+  return '<div class="empty"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#9fb1bf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></div>';
+}
+
+/* één registratie-kaart (gedeeld door detail + zoek) */
+function recordCard(deptId, r, showDept){
+  var a = deptById(deptId);
+  var h = '<div class="rec">';
+  h += '<div class="rec-date">'+dateBlock(r.datum)+'</div>';
+  h += '<div class="rec-main">';
+  // kamer + (evt) afdeling
+  h += '<div class="rec-room">';
+  if (r.kamer) h += '<span class="room-tag">Kamer '+esc(r.kamer)+'</span>';
+  else h += '<span class="room-none">Geen kamernummer</span>';
+  if (showDept) h += '<span style="color:#6b7d8c;font-weight:600">· '+esc(a?a.naam:deptId)+'</span>';
+  h += '</div>';
+  if ((r.werk||[]).length) h += '<div class="rec-chips">'+workChips(r.werk)+'</div>';
+  if (r.note) h += '<div class="rec-note">'+esc(r.note)+'</div>';
+  var meta = fmtLong(r.datum);
+  if (r.door) meta += ' &nbsp;·&nbsp; door '+esc(r.door);
+  h += '<div class="rec-meta">'+meta+'</div>';
+  h += '</div>';
+  h += '<div class="rec-actions">';
+  h += '<button class="icon-btn" title="Aanpassen" onclick="openEditModal(\''+deptId+'\',\''+r.rid+'\')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>';
+  h += '<button class="icon-btn del" title="Verwijderen" onclick="askRemove(\''+deptId+'\',\''+r.rid+'\')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>';
+  h += '</div></div>';
+  return h;
+}
+
+/* ============ Zoeken ============ */
+function renderSearch(){
+  var raw = document.getElementById('searchInput').value.trim();
+  var term = raw.toLowerCase();
+  var box = document.getElementById('searchResults');
+  if (!term){ box.innerHTML=''; return; }
+
+  // 1. kamers die bij het nummer horen (uit de kamerlijst)
+  var roomHits = [];
+  DEPTS.forEach(function(a){
+    (KAMERS[a.id]||[]).forEach(function(nr){ if (nr.toLowerCase().indexOf(term)!==-1) roomHits.push({ deptId:a.id, nr:nr }); });
+  });
+  roomHits.sort(function(x,y){ return x.nr.localeCompare(y.nr,'nl',{numeric:true}); });
+
+  // 2. geregistreerde opknapbeurten met dit kamernummer
+  var d = load(), hits = [];
+  DEPTS.forEach(function(a){ (d[a.id]||[]).forEach(function(r){ if (r.kamer && r.kamer.toLowerCase().indexOf(term)!==-1) hits.push({deptId:a.id, r:r}); }); });
+
+  var groups = {};
+  hits.forEach(function(h){ var k=h.r.kamer.trim(); (groups[k]=groups[k]||[]).push(h); });
+  var keys = Object.keys(groups).sort(function(a,b){ return a.localeCompare(b,'nl',{numeric:true}); });
+
+  var html = '<div class="detail"><div class="detail-hero" style="background:linear-gradient(120deg,#133b52,#0c2c3e)">';
+  html += '<div class="dh-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></div>';
+  html += '<div><h2>Zoekresultaat</h2><p>'+roomHits.length+' kamer'+(roomHits.length!==1?'s':'')+' · '+hits.length+' registratie'+(hits.length!==1?'s':'')+' voor "'+esc(raw)+'"</p></div></div>';
+
+  if (roomHits.length===0 && hits.length===0){
+    html += '<div style="margin-top:18px">'+emptyState('Geen kamer gevonden', 'Er is geen kamer of registratie die bij "'+raw+'" past. Controleer het nummer.')+'</div>';
+  } else {
+    if (roomHits.length){
+      html += '<div class="timeline-head"><h3>Kamers</h3><span class="sub">hier kun je direct alles doen: vrij melden, stappen aftikken, opmerking toevoegen</span></div>';
+      html += '<div class="room-grid">'+roomHits.map(function(h){ return roomCard(h.deptId, h.nr, true); }).join('')+'</div>';
+    }
+    if (keys.length){
+      html += '<div class="timeline-head"><h3>Geschiedenis van opknapbeurten</h3><span class="sub">nieuwste eerst</span></div>';
+      keys.forEach(function(k){
+        var items = groups[k].slice().sort(function(x,y){ return x.r.datum<y.r.datum?1:-1; });
+        html += '<div class="sr-group"><div class="sr-group-head"><span class="sr-room-badge">Kamer '+esc(k)+'</span><span class="sr-room-sub">'+items.length+' registratie'+(items.length!==1?'s':'')+'</span></div>';
+        html += '<div class="rec-list">'+items.map(function(it){ return recordCard(it.deptId, it.r, true); }).join('')+'</div></div>';
+      });
+    }
+  }
+  html += '</div>';
+  box.innerHTML = html;
+  document.getElementById('main').innerHTML = '';
+  currentDept = null;
+  currentRoom = null;
+}
+function clearSearch(){ document.getElementById('searchInput').value=''; document.getElementById('searchResults').innerHTML=''; if(!currentDept) renderHome(); }
+function clearSearchSilent(){ document.getElementById('searchInput').value=''; document.getElementById('searchResults').innerHTML=''; }
+
+/* ============ Modal (toevoegen / bewerken) ============ */
+function workToggleHtml(selected, fn){
+  return WORK.map(function(w){
+    var on = selected.indexOf(w.id)!==-1;
+    var style = on ? ' style="background:'+w.bg+';border-color:'+w.dot+';color:'+w.fg+'"' : '';
+    return '<span class="work-toggle'+(on?' on':'')+'"'+style+' onclick="'+fn+'(\''+w.id+'\')"><span class="swatch" style="background:'+w.dot+'"></span>'+esc(w.label)+'</span>';
+  }).join('');
+}
+
+function openAddModal(deptId){
+  var a = deptId ? deptById(deptId) : null;
+  modalCtx = { mode:'add', deptId:deptId, rid:null };
+  modalWork = [];
+  document.getElementById('modalTitle').textContent = 'Nieuwe opknapbeurt';
+  document.getElementById('modalSubtitle').textContent = a ? (a.naam + ' · ' + VERD_LABEL[a.verd]) : 'Kies een afdeling';
+  document.getElementById('modalBody').innerHTML = modalFormHtml({ datum:today(), kamer:'', door:'', note:'' }, !deptId);
+  showModal();
+}
+function openEditModal(deptId, rid){
+  var a = deptById(deptId), r = findRecord(deptId, rid);
+  if(!r) return;
+  modalCtx = { mode:'edit', deptId:deptId, rid:rid };
+  modalWork = (r.werk||[]).slice();
+  document.getElementById('modalTitle').textContent = 'Opknapbeurt aanpassen';
+  document.getElementById('modalSubtitle').textContent = a.naam + ' · ' + VERD_LABEL[a.verd];
+  document.getElementById('modalBody').innerHTML = modalFormHtml(r, false);
+  showModal();
+}
+function modalFormHtml(r, withDeptSelect){
+  var h = '';
+  if (withDeptSelect){
+    h += '<div class="field"><label>Afdeling</label><select id="m_dept">';
+    h += '<option value="" disabled selected>Kies een afdeling…</option>';
+    [1,2,3].forEach(function(v){
+      h += '<optgroup label="'+VERD_LABEL[v]+'">';
+      DEPTS.filter(function(a){return a.verd===v;}).forEach(function(a){ h += '<option value="'+a.id+'">'+esc(a.naam)+'</option>'; });
+      h += '</optgroup>';
+    });
+    h += '</select></div>';
+  }
+  h += '<div class="field-row">';
+  h += '<div class="field"><label>Datum</label><input type="date" id="m_datum" value="'+esc(r.datum||today())+'"></div>';
+  h += '<div class="field"><label>Kamernummer</label><input type="text" id="m_kamer" value="'+esc(r.kamer)+'" placeholder="bijv. 101"></div>';
+  h += '</div>';
+  h += '<div class="field"><label>Wat is er gedaan?</label><div class="work-grid" id="m_work">'+workToggleHtml(modalWork,'toggleModalWork')+'</div></div>';
+  h += '<div class="field"><label>Toelichting <span style="font-weight:500;color:#9fb1bf">(optioneel)</span></label><textarea id="m_note" placeholder="Bijv. nieuwe vinyl vloer gelegd en muren lichtblauw geschilderd…">'+esc(r.note)+'</textarea></div>';
+  h += '<div class="field"><label>Uitgevoerd door <span style="font-weight:500;color:#9fb1bf">(optioneel)</span></label><input type="text" id="m_door" value="'+esc(r.door)+'" placeholder="naam of bedrijf"></div>';
+  h += '<div class="modal-foot"><button class="btn-ghost" onclick="closeModal()">Annuleren</button><button class="btn-primary" onclick="saveModal()">Opslaan</button></div>';
+  return h;
+}
+function toggleModalWork(id){
+  var i = modalWork.indexOf(id);
+  if (i===-1) modalWork.push(id); else modalWork.splice(i,1);
+  document.getElementById('m_work').innerHTML = workToggleHtml(modalWork,'toggleModalWork');
+}
+function saveModal(){
+  if(!modalCtx) return;
+  var datum = document.getElementById('m_datum').value;
+  if(!datum){ alert('Vul een datum in.'); return; }
+  var note = document.getElementById('m_note').value.trim();
+  var kamer = document.getElementById('m_kamer').value.trim();
+  var door = document.getElementById('m_door').value.trim();
+  if(!modalWork.length && !note){ alert('Kies minstens één type werk of vul een toelichting in.'); return; }
+  var deptSel = document.getElementById('m_dept');
+  if (deptSel){
+    if(!deptSel.value){ alert('Kies eerst een afdeling.'); return; }
+    modalCtx.deptId = deptSel.value;
+  }
+  var payload = { datum:datum, werk:modalWork.slice(), note:note, kamer:kamer, door:door };
+  var isAdd = modalCtx.mode==='add';
+  if (isAdd) addRecord(modalCtx.deptId, payload);
+  else updateRecord(modalCtx.deptId, modalCtx.rid, payload);
+  closeModal();
+  refresh();
+  showToast(isAdd ? 'Opknapbeurt opgeslagen' : 'Wijziging opgeslagen');
+}
+var toastTimer = null;
+function showToast(msg){
+  var t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg || 'Opgeslagen';
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+}
+function showModal(){ document.getElementById('modal').classList.add('show'); }
+function closeModal(){ document.getElementById('modal').classList.remove('show'); modalCtx=null; modalWork=[]; }
+document.getElementById('modal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+
+/* ============ Verwijderen ============ */
+function askRemove(deptId, rid){
+  if(!confirm('Deze registratie verwijderen? Dit kan niet ongedaan gemaakt worden.')) return;
+  removeRecord(deptId, rid);
+  refresh();
+}
+
+/* ============ Home-knop (huisje) ============ */
+function goHome(){
+  clearSearchSilent();
+  renderHome();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============ Herteken ============ */
+function refresh(){
+  renderHeaderStats();
+  if (document.getElementById('searchInput').value.trim()) renderSearch();
+  else if (currentRoom) renderRoom();
+  else if (currentDept) renderDept();
+  else renderHome();
+}
+
+/* ============ Start ============ */
+renderHeaderStats();
+renderHome();
+</script>
+</body>
+</html>
